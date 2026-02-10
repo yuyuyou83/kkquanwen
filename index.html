@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>朋友圈轻创</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      padding: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+      background: #fff;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #888;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    label {
+      display: block;
+      margin: 15px 0 8px;
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      background: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e0e0e0;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      display: none;
+    }
+    .examples {
+      margin-top: 25px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .hint {
+      color: #888;
+      font-size: 14px;
+      margin-top: -10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>朋友圈轻创</h1>
+  <p class="subtitle">说出你不敢发的朋友圈</p>
+
+  <label>主内容（必填）：</label>
+  <textarea id="content" placeholder="例如：项目做了三个月，终于完了" rows="3"></textarea>
+
+  <label>模糊处理的内容：</label>
+  <input type="text" id="anchor" placeholder="例如：老板甩锅给我｜他放我鸽子">
+
+  <label>备注（可选）：</label>
+  <textarea id="note" rows="2" placeholder="例如：要更隐晦｜带点黑色幽默"></textarea>
+
+  <p class="hint">AI 将为你生成一条得体、有分寸的朋友圈文案</p>
+  <button onclick="generate()">生成文案</button>
+
+  <div id="result">
+    <p id="output"></p>
+    <button onclick="copyText()">复制</button>
+  </div>
+
+  <div class="examples">
+    <strong>试试这些场景：</strong><br>
+    <button onclick="useCase('项目上线又延期了','老板把锅甩给我','语气要克制')" style="margin-top:8px;">职场背锅</button>
+    <button onclick="useCase('她说好陪我看电影','结果放我鸽子','带点文艺伤感')" style="margin-top:8px;">情感沉默</button>
+  </div>
+
+  <script>
+    async function generate() {
+      const content = document.getElementById('content').value.trim();
+      const anchor = document.getElementById('anchor').value.trim();
+      const note = document.getElementById('note').value.trim();
+
+      if (!content) {
+        alert("请输入主内容");
+        return;
+      }
+
+      // 模拟真实 AI 生成结果（申请阶段用）
+      let mockResult;
+      if (anchor) {
+        if (anchor.includes('老板') || anchor.includes('甩锅')) {
+          mockResult = `上线又延期了，某些责任归属，只能心照不宣。`;
+        } else if (anchor.includes('鸽子') || anchor.includes('放')) {
+          mockResult = `她说好陪我看电影，结果……有些约定，终究是风中的承诺。`;
+        } else {
+          mockResult = `${content}，而有些事，笑笑就好。`;
+        }
+      } else {
+        mockResult = `【轻创】${content}。今天也是努力生活的一天。`;
+      }
+
+      document.getElementById('output').innerText = mockResult;
+      document.getElementById('result').style.display = 'block';
+    }
+
+    function copyText() {
+      const text = document.getElementById('output').innerText;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert("✅ 已复制！");
+        });
+      } else {
+        alert("抱歉，你的浏览器不支持一键复制，请手动长按选择复制。");
+      }
+    }
+
+    function useCase(content, anchor, note) {
+      document.getElementById('content').value = content;
+      document.getElementById('anchor').value = anchor;
+      document.getElementById('note').value = note;
+    }
+  </script>
+
+</body>
+</html>
